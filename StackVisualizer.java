@@ -18,11 +18,40 @@ public class StackVisualizer {
             System.out.println(value + " Inserted into stack");
         }
     }
-     // Constructor
+
+    //Implemeeenting the pop operation 
+    // with choosen value to pop
+    /*public int pop(int value){
+        if (top == -1){
+            System.out.println("Stack Underflow");
+            return -1;
+        }else{
+           int poppedValue = array[top];
+           top--;
+            System.out.println(poppedValue + " Popped from stack");
+            return poppedValue;
+        }
+
+    } */
+
+    //Implemeeenting the pop operation 
+    // with automatically popping the top value
+    public int pop(){
+        if (top == -1){
+            System.out.println("Stack Underflow");
+            return -1;
+        }else{
+           int poppedValue = array[top];
+           top--;
+            System.out.println(poppedValue + " Popped from stack");
+            return poppedValue;
+        }
+
+    }
     public StackVisualizer(){
         System.out.println("Stack Initialize");
-        System.out.println("Stack Capacity : " + capacity);
-        System.out.println("Initial top : " + top);
+        System.out.println("Stack Capacity: " + capacity);
+        System.out.println("Initial top: " + top);
     }
 
     public static void main(String[] args) {
@@ -38,5 +67,15 @@ public class StackVisualizer {
         //Trying to push an element into the stack to trigger stack overflow
         //The stack can only hoold 5 elements, so the next value will trigger the overflow
         stack.push(60);
+
+        //Popping elements from the stack
+        stack.pop();
+        stack.pop();
+        stack.pop();
+        stack.pop();
+        stack.pop();
+        //Trying to pop an element from the stack to trigger stack underflow
+        //The stack is empty now, so the next value will trigger the underflow
+        stack.pop();
     }
 }
