@@ -21,7 +21,8 @@ public class StackVisualizer {
 
     //Implemeeenting the pop operation 
     // with choosen value to pop
-    /*public int pop(int value){
+
+    public int pop(int value){
         if (top == -1){
             System.out.println("Stack Underflow");
             return -1;
@@ -32,11 +33,12 @@ public class StackVisualizer {
             return poppedValue;
         }
 
-    } */
+    } 
 
     //Implemeeenting the pop operation 
     // with automatically popping the top value
-    public int pop(){
+
+    /*public int pop(){
         if (top == -1){
             System.out.println("Stack Underflow");
             return -1;
@@ -47,7 +49,21 @@ public class StackVisualizer {
             return poppedValue;
         }
 
+    }*/
+
+    //Implementing the peek operation
+    public int peek(){
+        if(top == -1){
+            System.out.println("Stack is empty");
+            return -1;
+        }else{
+            int peekValue = array[top];
+            System.out.println(peekValue + " is at the top of the stack");
+            return peekValue;
+
+        }
     }
+
     public StackVisualizer(){
         System.out.println("Stack Initialize");
         System.out.println("Stack Capacity: " + capacity);
@@ -69,13 +85,17 @@ public class StackVisualizer {
         stack.push(60);
 
         //Popping elements from the stack
-        stack.pop();
-        stack.pop();
-        stack.pop();
-        stack.pop();
-        stack.pop();
+
+        stack.pop(50);
+        stack.pop(40);
+        stack.pop(30);
+        stack.pop(20);
+        stack.pop(10);
         //Trying to pop an element from the stack to trigger stack underflow
         //The stack is empty now, so the next value will trigger the underflow
-        stack.pop();
+        stack.pop(0);
+
+        //Peeking at the top element
+        stack.peek();
     }
 }
