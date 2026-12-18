@@ -54,7 +54,7 @@ public class StackVisualizer {
     //Implementing the peek operation
     public int peek(){
         if(top == -1){
-            System.out.println("Stack is empty");
+            System.out.println("Peek: Stack is empty");
             return -1;
         }else{
             int peekValue = array[top];
@@ -64,6 +64,26 @@ public class StackVisualizer {
         }
     }
 
+    //implementing the isEmpty operation & isFull operation
+    public boolean isEmpty(){
+        if(top == -1){
+            System.out.println("isEmpty: Stack is empty");
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    public boolean isFull(){
+        if(top == capacity -1){
+            System.out.println("isFull: Stack is full");
+            return true;
+        }else{
+            return false;
+        }
+    }
+
+    //Constructor to initialize the stack
     public StackVisualizer(){
         System.out.println("Stack Initialize");
         System.out.println("Stack Capacity: " + capacity);
@@ -97,5 +117,13 @@ public class StackVisualizer {
 
         //Peeking at the top element
         stack.peek();
+
+
+        //Checking if the stack is empty
+        stack.isEmpty();
+        //Checking if the stack is full
+        stack.isFull();
+
+       
     }
 }
