@@ -1,3 +1,4 @@
+import java.util.Scanner;
 public class StackVisualizer {
     // Stack implementation using an array
     // Maximum number of elements
@@ -103,7 +104,68 @@ public class StackVisualizer {
         System.out.println("Initial top: " + top);
     }
 
+    //Implementing the user interaction to visualize the stack operations
+
+    
     public static void main(String[] args) {
+    
+        Scanner input = new Scanner(System.in);
+    
+        StackVisualizer stack = new StackVisualizer();
+    
+        int choice;
+    
+        do {
+    
+            System.out.println("\n========== STACK VISUALIZER ==========");
+            System.out.println("1. Push");
+            System.out.println("2. Pop");
+            System.out.println("3. Peek");
+            System.out.println("4. Display");
+            System.out.println("5. Check if Empty");
+            System.out.println("6. Check if Full");
+            System.out.println("7. Exit");
+    
+            System.out.print("Enter your choice: ");
+            choice = input.nextInt();
+    
+            switch (choice) {
+    
+               case 1:
+                    System.out.print("Enter value to push: ");
+                    int value = input.nextInt();
+                    stack.push(value);
+                    break;
+                case 2:
+                    stack.pop();
+                    break;
+                case 3:
+                    stack.peek();
+                    break;
+                case 4:
+                    stack.display();
+                    break;
+                case 5:
+                    stack.isEmpty();
+                    break;
+                case 6:
+                    stack.isFull();
+                    break;
+                case 7:
+                    System.out.println("Exiting...");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+    
+            }
+    
+        } while (choice != 7);
+    
+        input.close();
+    }
+    
+
+   /*  public static void main(String[] args) {
         StackVisualizer stack = new StackVisualizer();
 
         /*
@@ -144,7 +206,7 @@ public class StackVisualizer {
         //Displaying the stack elements
         stack.display();
 
-     */
+     
 
     stack.push(10);
     stack.push(20);
@@ -162,5 +224,5 @@ public class StackVisualizer {
     System.out.println("Is Full: " + stack.isFull()); 
 
        
-    }
-}
+    }*/
+} 
