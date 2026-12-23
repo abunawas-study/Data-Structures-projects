@@ -10,13 +10,14 @@ public class StackVisualizer {
    
 
     //Implementing the push operation;
-    public void push (int value){
+    public boolean push (int value){
         if (top == capacity - 1){
             System.out.println("Stack Overflow");
+            return false;
         }else{
             top++;
             array[top] = value;
-            System.out.println(value + " Inserted into stack");
+            return true;
         }
     }
 
