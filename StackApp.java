@@ -56,7 +56,12 @@ public class StackApp {
                    }
                     break;
                 case 3:
-                    stack.peek();
+                    int peekValue = stack.peek();
+                    if(peekValue == -1){
+                        System.out.println("Stack is empty");
+                    }else{
+                        System.out.println("Top value: " + peekValue);
+                    }
                     break;
                 case 4:
                     stack.display();

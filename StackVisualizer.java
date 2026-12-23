@@ -54,13 +54,10 @@ public class StackVisualizer {
     //Implementing the peek operation
     public int peek(){
         if(top == -1){
-            System.out.println("Peek: Stack is empty");
             return -1;
         }else{
             int peekValue = array[top];
-            System.out.println(peekValue + " is at the top of the stack");
             return peekValue;
-
         }
     }
 
