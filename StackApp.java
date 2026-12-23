@@ -52,10 +52,10 @@ public class StackApp {
                     stack.display();
                     break;
                 case 5:
-                    stack.isEmpty();
+                    System.out.println("Is stack empty? " + stack.isEmpty());
                     break;
                 case 6:
-                    stack.isFull();
+                    System.out.println("Is stack full? " + stack.isFull());
                     break;
                 case 7:
                     System.out.println("Exiting...");
