@@ -2,11 +2,11 @@ import java.util.Scanner;
 public class StackVisualizer {
     // Stack implementation using an array
     // Maximum number of elements
-    int capacity = 5;
+    private int capacity = 5;
     //Array to store the elements
-    int array[] = new int[capacity];
+    private int array[] = new int[capacity];
     //To track the top element
-    int top = -1;
+    private int top = -1;
    
 
     //Implementing the push operation;
