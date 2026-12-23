@@ -48,7 +48,12 @@ public class StackApp {
                         
                     break;
                 case 2:
-                    stack.pop();
+                    int poppedValue = stack.pop();
+                   if(poppedValue == -1){
+                    System.out.println("Stack Underflow");
+                   }else{
+                    System.out.println("Popped value: " + poppedValue);
+                   }
                     break;
                 case 3:
                     stack.peek();

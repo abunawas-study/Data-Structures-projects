@@ -42,12 +42,10 @@ public class StackVisualizer {
 
     public int pop(){
         if (top == -1){
-            System.out.println("Stack Underflow");
             return -1;
         }else{
            int poppedValue = array[top];
            top--;
-            System.out.println(poppedValue + " Popped from stack");
             return poppedValue;
         }
 
