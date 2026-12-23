@@ -1,0 +1,72 @@
+import java.util.Scanner;
+
+public class StackApp {
+     public static void main(String[] args) {
+    
+        Scanner input = new Scanner(System.in);
+    
+        StackVisualizer stack = new StackVisualizer();
+    
+        int choice;
+    
+        do {
+    
+            System.out.println("\n========== STACK VISUALIZER ==========");
+            System.out.println("1. Push");
+            System.out.println("2. Pop");
+            System.out.println("3. Peek");
+            System.out.println("4. Display");
+            System.out.println("5. Check if Empty");
+            System.out.println("6. Check if Full");
+            System.out.println("7. Exit");
+    
+            System.out.print("Enter your choice: ");
+            // Validate user input to ensure it's an integer
+            while (!input.hasNextInt()) {
+                System.out.println("Invalid input. Please enter a number between 1 and 7.");
+                input.next(); // Clear the invalid input
+                System.out.print("Enter your choice: ");
+                
+            }
+            choice = input.nextInt();
+    
+            switch (choice) {
+    
+               case 1:
+                    System.out.print("Enter value to push: ");
+                    while (!input.hasNextInt()) {
+                        System.out.println("Invalid input. Please enter an integer value.");
+                        input.next(); // Clear the invalid input
+                        System.out.print("Enter value to push: ");
+                    }
+                    int value = input.nextInt();
+                    stack.push(value);
+                    break;
+                case 2:
+                    stack.pop();
+                    break;
+                case 3:
+                    stack.peek();
+                    break;
+                case 4:
+                    stack.display();
+                    break;
+                case 5:
+                    stack.isEmpty();
+                    break;
+                case 6:
+                    stack.isFull();
+                    break;
+                case 7:
+                    System.out.println("Exiting...");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+    
+            }
+    
+        } while (choice != 7);
+    
+        input.close();
+    }
+}
