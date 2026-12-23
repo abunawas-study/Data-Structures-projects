@@ -127,12 +127,24 @@ public class StackVisualizer {
             System.out.println("7. Exit");
     
             System.out.print("Enter your choice: ");
+            // Validate user input to ensure it's an integer
+            while (!input.hasNextInt()) {
+                System.out.println("Invalid input. Please enter a number between 1 and 7.");
+                input.next(); // Clear the invalid input
+                System.out.print("Enter your choice: ");
+                
+            }
             choice = input.nextInt();
     
             switch (choice) {
     
                case 1:
                     System.out.print("Enter value to push: ");
+                    while (!input.hasNextInt()) {
+                        System.out.println("Invalid input. Please enter an integer value.");
+                        input.next(); // Clear the invalid input
+                        System.out.print("Enter value to push: ");
+                    }
                     int value = input.nextInt();
                     stack.push(value);
                     break;
