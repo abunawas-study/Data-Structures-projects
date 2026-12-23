@@ -40,7 +40,12 @@ public class StackApp {
                         System.out.print("Enter value to push: ");
                     }
                     int value = input.nextInt();
-                    stack.push(value);
+                    if(stack.push(value)){
+                        System.out.println(value + " Inserted into stack");
+                    }else{
+                        System.out.println("Stack Overflow Cannot insert another value");
+                    }
+                        
                     break;
                 case 2:
                     stack.pop();
