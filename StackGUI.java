@@ -1,5 +1,6 @@
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JLabel;
 
 public class StackGUI {
 
@@ -7,6 +8,9 @@ public class StackGUI {
 
         JFrame frame = new JFrame("Stack Visualizer");
         JPanel panel = new JPanel();
+        JLabel title = new JLabel("Stack Visualizer");
+
+        panel.add(title);
 
         frame.add(panel);
 
