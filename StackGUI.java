@@ -19,6 +19,7 @@ public class StackGUI {
         JButton isEmptyButton = new JButton("Is Empty");
         JButton isFullButton = new JButton("Is Full");
         JPanel buttonPanel = new JPanel(new GridLayout(3, 2, 10, 10));
+        JPanel stackPanel = new JPanel();
 
 
 
@@ -29,8 +30,14 @@ public class StackGUI {
         buttonPanel.add(isEmptyButton);
         buttonPanel.add(isFullButton);
 
+         stackPanel.setBorder(
+     javax.swing.BorderFactory.createTitledBorder("STACK DISPLAY")
+    );
+
         panel.add(title, BorderLayout.NORTH);
         panel.add(buttonPanel, BorderLayout.SOUTH);
+        panel.add(stackPanel, BorderLayout.CENTER);
+       
 
         frame.add(panel);
 
