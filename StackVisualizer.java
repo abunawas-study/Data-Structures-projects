@@ -63,21 +63,11 @@ public class StackVisualizer {
 
     //implementing the isEmpty operation & isFull operation
     public boolean isEmpty(){
-        if(top == -1){
-            System.out.println("isEmpty: Stack is empty");
-            return true;
-        }else{
-            return false;
-        }
+        return top == -1;
     }
 
     public boolean isFull(){
-        if(top == capacity -1){
-            System.out.println("isFull: Stack is full");
-            return true;
-        }else{
-            return false;
-        }
+       return top == capacity - 1;
     }
 
     //Implementing the display operation to visualize the stack
