@@ -64,7 +64,16 @@ public class StackApp {
                     }
                     break;
                 case 4:
-                    stack.display();
+                    int[] displayValue = stack.display();
+                    if(displayValue.length == 0){
+                        System.out.print("Stack is empty");
+                    }else{
+                        System.out.print("Stack elements: ");
+                         for(int i = displayValue.length - 1; i >= 0; i--){
+                            System.out.print( +displayValue[i] + " ");
+                        }
+                        System.out.println();
+                    }
                     break;
                 case 5:
                     System.out.println("Is stack empty? " + stack.isEmpty());

@@ -81,16 +81,16 @@ public class StackVisualizer {
     }
 
     //Implementing the display operation to visualize the stack
-    public void display(){
-        if(top == -1){
-            System.out.println("Display: Stack is empty");
-        }else{
-            System.out.println("Stack elements are: ");
-            for(int i = top; i >= 0; i--){
-                System.out.println(array[i]);
-            }
-        }
+    public int[] display() {
+        int size = top + 1;
+        int[] elements = new int[size];
+
+        for (int i = 0; i < size; i++) {
+        elements[i] = array[i];
     }
+
+        return elements;
+}
 
 
     //Constructor to initialize the stack
