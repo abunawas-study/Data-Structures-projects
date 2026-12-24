@@ -2,13 +2,15 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.JLabel;
 import javax.swing.JButton;
+import java.awt.BorderLayout;
+import java.awt.GridLayout;
 
 public class StackGUI {
 
     public static void main(String[] args) {
 
         JFrame frame = new JFrame("Stack Visualizer");
-        JPanel panel = new JPanel();
+        JPanel panel = new JPanel(new BorderLayout());
         JLabel title = new JLabel("Stack Visualizer");
         JButton pushButton = new JButton("Push");
         JButton popButton = new JButton("Pop");
@@ -16,17 +18,19 @@ public class StackGUI {
         JButton displayButton = new JButton("Display");
         JButton isEmptyButton = new JButton("Is Empty");
         JButton isFullButton = new JButton("Is Full");
+        JPanel buttonPanel = new JPanel(new GridLayout(3, 2, 10, 10));
 
 
 
-        panel.add(pushButton);
-        panel.add(popButton);
-        panel.add(peekButton);
-        panel.add(displayButton);
-        panel.add(isEmptyButton);
-        panel.add(isFullButton);
+        buttonPanel.add(pushButton);
+        buttonPanel.add(popButton);
+        buttonPanel.add(peekButton);
+        buttonPanel.add(displayButton);
+        buttonPanel.add(isEmptyButton);
+        buttonPanel.add(isFullButton);
 
-        panel.add(title);
+        panel.add(title, BorderLayout.NORTH);
+        panel.add(buttonPanel, BorderLayout.SOUTH);
 
         frame.add(panel);
 
