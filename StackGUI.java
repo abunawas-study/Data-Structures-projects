@@ -13,6 +13,7 @@ public class StackGUI {
 
     // Connect to the existing StackVisualizer class
     private StackVisualizer stack = new StackVisualizer();
+    private JPanel stackPanel;
 
     // Main method
     public static void main(String[] args) {
@@ -46,7 +47,10 @@ public class StackGUI {
         );
 
         // Create the stack display panel
-        JPanel stackPanel = new JPanel();
+       stackPanel = new JPanel();
+       stackPanel.setLayout(
+        new javax.swing.BoxLayout(stackPanel, javax.swing.BoxLayout.Y_AXIS)
+    );
 
         stackPanel.setBorder(
             BorderFactory.createTitledBorder("STACK DISPLAY")
@@ -76,6 +80,7 @@ public class StackGUI {
                             frame,
                             value + " inserted successfully!"
                         );
+                        refreshStackDisplay();
                     } else {
                         JOptionPane.showMessageDialog(
                             frame,
@@ -103,5 +108,39 @@ public class StackGUI {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
+    }
+
+
+    private void refreshStackDisplay() {
+
+     // Clear the previous display
+     stackPanel.removeAll();
+
+     // Get the current stack elements
+     int[] elements = stack.display();
+
+    // Display the elements
+     for (int i = elements.length - 1; i >= 0; i--) {
+
+        JLabel elementLabel = new JLabel(
+             String.valueOf(elements[i])
+        );
+
+        elementLabel.setHorizontalAlignment(JLabel.CENTER);
+        elementLabel.setBorder(
+            BorderFactory.createLineBorder(java.awt.Color.BLACK)
+        );
+        elementLabel.setOpaque(true);
+        elementLabel.setBackground(java.awt.Color.WHITE);
+        elementLabel.setMaximumSize(new java.awt.Dimension(120, 40));
+        elementLabel.setPreferredSize(new java.awt.Dimension(120, 40));
+
+       elementLabel.setAlignmentX(JLabel.CENTER_ALIGNMENT);
+        stackPanel.add(elementLabel);
+     }
+
+    // Refresh the panel
+      stackPanel.revalidate();
+      stackPanel.repaint();
     }
 }
